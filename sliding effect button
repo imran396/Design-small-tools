@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button Hover Overlap Effect</title>
+  <style>
+    /* ব্যাকগ্রাউন্ড সেটআপ */
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #1a1a1a; /* ডার্ক ব্যাকগ্রাউন্ড */
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* -----------------------------------------
+       বাটন এবং হোভার ওভারল্যাপ সিএসএস
+    -------------------------------------------- */
+    .custom-btn {
+      display: inline-block;
+      padding: 15px 45px 15px 35px; /* ডানপাশে অ্যারোর জন্য অতিরিক্ত স্পেস */
+      border: 1px solid #ffffff;    /* ডিফল্ট সাদা বর্ডার */
+      color: #ffffff;               /* ডিফল্ট সাদা টেক্সট */
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      position: relative;
+      overflow: hidden;             /* ভেতরের ওভারল্যাপ লেয়ারটি যেন বাইরে না যায় */
+      z-index: 1;
+      transition: color 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* --- ব্যাকগ্রাউন্ড ওভারল্যাপ লেয়ার (The Overlap Layer) --- */
+    .custom-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;                     /* শুরুতে ওভারল্যাপ লেয়ারটির প্রস্থ ০ থাকবে */
+      height: 100%;
+      background-color: #83b735;    /* ওরিজিনাল থিম গ্রিন কালার */
+      z-index: -1;                  /* টেক্সটের পেছনে রাখার জন্য */
+      transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); /* বাম থেকে ডানে ওভারল্যাপের স্মুথ মোশন */
+    }
+
+    /* --- মাউস হোভার করলে যা ঘটবে --- */
+    .custom-btn:hover {
+      color: #ffffff;               /* হোভার করার পর টেক্সট কালার */
+      border-color: #83b735;        /* বর্ডার কালার চেঞ্জ হয়ে থিম কালার হবে */
+    }
+
+    /* হোভার করা মাত্রই পেছনের লেয়ারটি বাম থেকে ডানে ১০০% ছড়িয়ে যাবে */
+    .custom-btn:hover::before {
+      width: 100%;
+    }
+
+    /* --- ভেতরের ছোট অ্যারো (❯) আইকন --- */
+    .custom-btn .arrow-icon {
+      position: absolute;
+      right: 20px;
+      transition: transform 0.3s ease;
+    }
+
+    /* হোভার করলে অ্যারো সাইনটি হালকা ডানে পুশ করবে */
+    .custom-btn:hover .arrow-icon {
+      transform: translateX(5px);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#" class="custom-btn">
+    Send Request <span class="arrow-icon">❯</span>
+  </a>
+
+</body>
+</html>
